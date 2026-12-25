@@ -23,6 +23,13 @@ def check(line: str) -> None:
     assert line.index("cremated with its ancestors") > len(line) // 2
     for required in ("my crumb tray in three years", "your toast"):
         assert required in line, required
+    # First-person toaster voice and the burnt-toast subject, explicit:
+    # the excuse must own the crumb tray and name the burning.
+    assert line.startswith("You haven't emptied my "), line
+    assert "burn" in line and "cremated" in line
+    # One speakable sentence: no title, no second sentence, no padding.
+    assert line.count(".") == 1 and line.endswith(".")
+    assert 15 <= len(line.split()) <= 30, len(line.split())
 
 
 def main() -> None:
